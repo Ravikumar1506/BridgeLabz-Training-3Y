@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q8 - Dynamic Blog Posts</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q8.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background-color: #f4f5f7;
+      color: #222;
+    }
+    header {
+      background-color: #2d3748;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 840px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+    .admin-panel {
+      background: #fff;
+      border: 1px solid #d9dce0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .form-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+    }
+    .btn-row button {
+      padding: 8px 13px;
+      margin: 4px 6px 4px 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.88rem;
+    }
+    #addPostBtn { background-color: #2b6cb0; }
+    #prependFeaturedBtn { background-color: #2f855a; }
+    #removeLastBtn { background-color: #c53030; }
+    #addTagsBtn { background-color: #6b46c1; }
+    #highlightKeywordBtn { background-color: #b7791f; }
+
+    .blog-post {
+      background: #fff;
+      border: 1px solid #d9dce0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .blog-post h3 {
+      margin: 6px 0;
+      color: #1a365d;
+    }
+    .blog-post p {
+      margin: 6px 0;
+      line-height: 1.5;
+      color: #444;
+    }
+    .featured-post {
+      border-left: 5px solid #2f855a;
+      background-color: #f0fff4;
+    }
+    .keyword-match {
+      background-color: #fffbeb;
+      border: 2px solid #d69e2e;
+    }
+    .tag-before {
+      display: inline-block;
+      font-size: 0.76rem;
+      background-color: #edf2f7;
+      color: #2d3748;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+    }
+    .tag-after {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #6b46c1;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blog Admin Panel</h1>
+    <p>Create, prepend, remove, tag, and highlight blog posts dynamically</p>
+  </header>
+
+  <main>
+    <section class="admin-panel" aria-label="Post Controls">
+      <div class="form-row">
+        <input type="text" id="postTitleInput" placeholder="Post title (optional - uses sample if empty)">
+        <input type="text" id="postBodyInput" placeholder="Short summary (optional)">
+      </div>
+      <div class="form-row">
+        <input type="text" id="tagInput" placeholder="Tag label (e.g., #jQuery)" value="#WebDev">
+        <input type="text" id="keywordInput" placeholder="Keyword to highlight (e.g., jQuery, CSS)" value="jQuery">
+      </div>
+      <div class="btn-row">
+        <button type="button" id="addPostBtn">Add New Post</button>
+        <button type="button" id="prependFeaturedBtn">Prepend Featured Post</button>
+        <button type="button" id="removeLastBtn">Remove Last Post</button>
+        <button type="button" id="addTagsBtn">Add Tags (.before/.after)</button>
+        <button type="button" id="highlightKeywordBtn">Highlight Keyword</button>
+      </div>
+    </section>
+
+    <section id="blogList" aria-label="Blog Posts">
+      <article class="blog-post">
+        <h3>Getting Started with Semantic HTML5</h3>
+        <p>Using header, main, article, and footer tags makes pages easier to maintain and improves accessibility.</p>
+      </article>
+
+      <article class="blog-post">
+        <h3>Why jQuery Still Helps in Legacy Projects</h3>
+        <p>Many enterprise dashboards rely on jQuery for quick DOM traversal and clean event binding.</p>
+      </article>
+
+      <article class="blog-post">
+        <h3>CSS Grid vs Flexbox in Everyday Layouts</h3>
+        <p>Flexbox works best for single-axis alignment, while CSS Grid shines for two-dimensional page sections.</p>
+      </article>
+
+      <article class="blog-post">
+        <h3>Debugging JavaScript Events Faster</h3>
+        <p>Learn how event bubbling works and when to call stopPropagation in interactive interfaces.</p>
+      </article>
+
+      <article class="blog-post">
+        <h3>Responsive Forms That Users Actually Finish</h3>
+        <p>Clear validation feedback and readable labels significantly reduce form abandonment.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q8 - Dynamic Blog Posts | jQuery Assignment</p>
+  </footer>
+</body>
+</html>

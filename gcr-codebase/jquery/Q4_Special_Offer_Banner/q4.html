@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4 - Special Offer Banner</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q4.js" defer></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f6f8fa;
+      color: #222;
+    }
+    header {
+      background-color: #2d3748;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+    .toolbar {
+      background: #fff;
+      border: 1px solid #d9e2ec;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .toolbar button {
+      margin: 4px 6px 4px 0;
+      padding: 8px 13px;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      background-color: #edf2f7;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .toolbar button:hover {
+      background-color: #e2e8f0;
+    }
+    .spotlight-section {
+      margin-bottom: 24px;
+    }
+    #rotatorBox {
+      position: relative;
+      min-height: 92px;
+    }
+    .promo-banner {
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .promo-banner h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+    .promo-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .banner-1 { background-color: #2b6cb0; }
+    .banner-2 { background-color: #2f855a; }
+    .banner-3 { background-color: #b7791f; }
+    .banner-4 { background-color: #6b46c1; }
+    .banner-5 { background-color: #c53030; }
+
+    .hide-single-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .rotator-slide {
+      display: none;
+      border-radius: 6px;
+      padding: 18px 22px;
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Seasonal Promotions &amp; Offer Banners</h1>
+    <p>Interactive jQuery visibility, slide, fade, and auto-rotation effects</p>
+  </header>
+
+  <main>
+    <section class="spotlight-section" aria-label="Auto Rotating Spotlight">
+      <h2>Auto-Rotating Banner (Changes every 5 seconds)</h2>
+      <div id="rotatorBox">
+        <article class="rotator-slide banner-1">
+          <h3>Spotlight 1: Flat 30% Off Electronics</h3>
+          <p>Use code TECH30 at checkout before Sunday midnight.</p>
+        </article>
+        <article class="rotator-slide banner-2">
+          <h3>Spotlight 2: Free Express Shipping</h3>
+          <p>Available on all orders above $50 this week.</p>
+        </article>
+        <article class="rotator-slide banner-3">
+          <h3>Spotlight 3: Buy 2 Get 1 Free on Books</h3>
+          <p>Mix and match across programming and design titles.</p>
+        </article>
+        <article class="rotator-slide banner-4">
+          <h3>Spotlight 4: Student Membership Discount</h3>
+          <p>Verify your .edu email to unlock 20% off year-round.</p>
+        </article>
+        <article class="rotator-slide banner-5">
+          <h3>Spotlight 5: Weekend Flash Clearance</h3>
+          <p>Up to 50% off accessories while stocks last.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Banner Controls">
+      <h2>Manage Promotional Banners</h2>
+      <div class="toolbar">
+        <button type="button" id="hideAllBtn">Hide All</button>
+        <button type="button" id="showAllBtn">Show All</button>
+        <button type="button" id="slideUpBtn">Slide Up</button>
+        <button type="button" id="slideDownBtn">Slide Down</button>
+        <button type="button" id="fadeOutBtn">Fade Out</button>
+        <button type="button" id="fadeInBtn">Fade In</button>
+      </div>
+
+      <div id="bannerList">
+        <article class="promo-banner banner-1">
+          <div>
+            <h3>1. Summer Electronics Sale</h3>
+            <p>Save up to 30% on headphones, keyboards, and monitors.</p>
+          </div>
+          <button type="button" class="hide-single-btn">Hide</button>
+        </article>
+
+        <article class="promo-banner banner-2">
+          <div>
+            <h3>2. Free Delivery Weekend</h3>
+            <p>Zero shipping fees on every domestic order.</p>
+          </div>
+          <button type="button" class="hide-single-btn">Hide</button>
+        </article>
+
+        <article class="promo-banner banner-3">
+          <div>
+            <h3>3. Bundle &amp; Save Offer</h3>
+            <p>Add a laptop stand and mouse together for an extra 15% off.</p>
+          </div>
+          <button type="button" class="hide-single-btn">Hide</button>
+        </article>
+
+        <article class="promo-banner banner-4">
+          <div>
+            <h3>4. Back-to-Campus Deals</h3>
+            <p>Special discounts for college students and faculty.</p>
+          </div>
+          <button type="button" class="hide-single-btn">Hide</button>
+        </article>
+
+        <article class="promo-banner banner-5">
+          <div>
+            <h3>5. Clearance Rack</h3>
+            <p>Last-chance markdowns on previous season gear.</p>
+          </div>
+          <button type="button" class="hide-single-btn">Hide</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q4 - Special Offer Banner | jQuery Assignment</p>
+  </footer>
+</body>
+</html>

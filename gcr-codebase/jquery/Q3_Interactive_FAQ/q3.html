@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3 - Interactive FAQ</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q3.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      color: #2d3748;
+    }
+    header {
+      background-color: #2c5282;
+      color: #fff;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 780px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+    .tip {
+      font-size: 0.9rem;
+      color: #4a5568;
+      margin-bottom: 16px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid #cbd5e0;
+      border-radius: 5px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      margin: 0;
+      padding: 14px 18px;
+      font-size: 1.02rem;
+      cursor: pointer;
+      user-select: none;
+      background-color: #ffffff;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .faq-answer {
+      display: none;
+      padding: 14px 18px;
+      border-top: 1px solid #e2e8f0;
+      background-color: #fafafa;
+    }
+    .faq-answer p {
+      margin-top: 0;
+    }
+    .faq-answer label {
+      display: block;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    .answer-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Frequently Asked Questions</h1>
+    <p>Help Center &amp; Support Documentation</p>
+  </header>
+
+  <main>
+    <p class="tip">Tip: Click a question to toggle its answer. Double-click any question to collapse all answers. Focus on a note box to highlight its question.</p>
+
+    <section class="faq-list" aria-label="FAQ Items">
+      <article class="faq-item">
+        <h2 class="faq-question">1. How do I reset my account password?</h2>
+        <div class="faq-answer">
+          <p>Go to the login page, click "Forgot Password," and enter your registered email address to receive a reset link.</p>
+          <label for="note1">Add a follow-up note:</label>
+          <input type="text" id="note1" class="answer-input" placeholder="Still having trouble? Type a quick note...">
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <h2 class="faq-question">2. Can I change my shipping address after placing an order?</h2>
+        <div class="faq-answer">
+          <p>Address changes are allowed within 2 hours of checkout from the "My Orders" section, provided the item has not shipped.</p>
+          <label for="note2">Add a follow-up note:</label>
+          <input type="text" id="note2" class="answer-input" placeholder="Enter your order ID or question...">
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <h2 class="faq-question">3. What payment methods are accepted?</h2>
+        <div class="faq-answer">
+          <p>We accept major credit and debit cards, UPI, net banking, and select digital wallets.</p>
+          <label for="note3">Add a follow-up note:</label>
+          <input type="text" id="note3" class="answer-input" placeholder="Ask about a specific payment option...">
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <h2 class="faq-question">4. How long does standard delivery take?</h2>
+        <div class="faq-answer">
+          <p>Standard shipping typically takes 3 to 5 business days depending on your postal code.</p>
+          <label for="note4">Add a follow-up note:</label>
+          <input type="text" id="note4" class="answer-input" placeholder="Enter your city or delivery question...">
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <h2 class="faq-question">5. What is your return and refund policy?</h2>
+        <div class="faq-answer">
+          <p>Unused items in original packaging can be returned within 14 days of delivery for a full refund.</p>
+          <label for="note5">Add a follow-up note:</label>
+          <input type="text" id="note5" class="answer-input" placeholder="Type any return-related question...">
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q3 - Interactive FAQ | jQuery Assignment</p>
+  </footer>
+</body>
+</html>

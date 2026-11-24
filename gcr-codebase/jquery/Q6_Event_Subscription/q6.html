@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q6 - Event Subscription Panel</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q6.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background-color: #f6f7f9;
+      color: #222;
+    }
+    header {
+      background-color: #283618;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 780px;
+      margin: 26px auto;
+      padding: 0 18px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid #d9dce0;
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .add-topic-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    #newTopicInput {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    #addTopicBtn {
+      background-color: #283618;
+      color: #fff;
+    }
+    #topicList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .topic-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background-color: #fafafa;
+    }
+    .status-badge {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 8px;
+      background-color: #e2e8f0;
+      color: #4a5568;
+    }
+    .status-badge.active {
+      background-color: #c6f6d5;
+      color: #22543d;
+    }
+    .btn-group button {
+      margin-left: 6px;
+    }
+    .sub-btn {
+      background-color: #2f855a;
+      color: #fff;
+    }
+    .unsub-btn {
+      background-color: #dd6b20;
+      color: #fff;
+    }
+    .remove-btn {
+      background-color: #c53030;
+      color: #fff;
+    }
+    #statusMessages {
+      min-height: 36px;
+    }
+    .alert-success {
+      background-color: #e6fffa;
+      border-left: 4px solid #319795;
+      color: #234e52;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Notification &amp; Subscription Panel</h1>
+    <p>Manage topic alerts, add custom topics, or detach subscriptions</p>
+  </header>
+
+  <main>
+    <div id="statusMessages" aria-live="polite"></div>
+
+    <section class="panel" aria-label="Add Subscription Topic">
+      <h2>Add a New Topic</h2>
+      <div class="add-topic-row">
+        <input type="text" id="newTopicInput" placeholder="e.g., Weekend Workshops">
+        <button type="button" id="addTopicBtn">Add Topic</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Subscription Topics">
+      <h2>Available Topics</h2>
+      <ul id="topicList">
+        <li class="topic-item">
+          <div>
+            <span class="topic-name">Weekly Newsletter</span>
+            <span class="status-badge">Disabled</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="sub-btn">Subscribe</button>
+            <button type="button" class="unsub-btn">Unsubscribe</button>
+            <button type="button" class="remove-btn">Remove</button>
+          </div>
+        </li>
+
+        <li class="topic-item">
+          <div>
+            <span class="topic-name">Product Releases</span>
+            <span class="status-badge active">Enabled</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="sub-btn">Subscribe</button>
+            <button type="button" class="unsub-btn">Unsubscribe</button>
+            <button type="button" class="remove-btn">Remove</button>
+          </div>
+        </li>
+
+        <li class="topic-item">
+          <div>
+            <span class="topic-name">Security Alerts</span>
+            <span class="status-badge active">Enabled</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="sub-btn">Subscribe</button>
+            <button type="button" class="unsub-btn">Unsubscribe</button>
+            <button type="button" class="remove-btn">Remove</button>
+          </div>
+        </li>
+
+        <li class="topic-item">
+          <div>
+            <span class="topic-name">Community Events</span>
+            <span class="status-badge">Disabled</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="sub-btn">Subscribe</button>
+            <button type="button" class="unsub-btn">Unsubscribe</button>
+            <button type="button" class="remove-btn">Remove</button>
+          </div>
+        </li>
+
+        <li class="topic-item">
+          <div>
+            <span class="topic-name">Order &amp; Billing Updates</span>
+            <span class="status-badge">Disabled</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="sub-btn">Subscribe</button>
+            <button type="button" class="unsub-btn">Unsubscribe</button>
+            <button type="button" class="remove-btn">Remove</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q6 - Event Subscription Panel | jQuery Assignment</p>
+  </footer>
+</body>
+</html>

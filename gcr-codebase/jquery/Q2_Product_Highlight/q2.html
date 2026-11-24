@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q2 - Product Highlight</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q2.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background-color: #222831;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 1000px;
+      margin: 26px auto;
+      padding: 0 18px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 16px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card.highlighted {
+      background-color: #fff8dc;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .product-card h2 {
+      font-size: 1.08rem;
+      margin: 0;
+    }
+    .fav-btn {
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    /* Applied via jQuery toggleClass('selected') */
+    .fav-btn.selected {
+      background-color: #e53e3e;
+      border-color: #e53e3e;
+      color: #fff;
+    }
+    .price {
+      font-weight: bold;
+      color: #2f855a;
+      margin: 6px 0;
+    }
+    .stock-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: #edf2f7;
+      color: #4a5568;
+      margin-bottom: 8px;
+    }
+    .extra-details {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #ccc;
+      font-size: 0.88rem;
+      color: #444;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TechGear Store</h1>
+    <p>Click a product to highlight it, hover for specs, or save your favorites.</p>
+  </header>
+
+  <main>
+    <section class="product-grid" aria-label="Featured Products">
+      <article class="product-card" data-discount="20" data-stock="in">
+        <div class="card-top">
+          <h2>Wireless Mouse</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">In Stock</span>
+        <p class="price">$24.00</p>
+        <p>Ergonomic optical mouse with silent clicks.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> 2.4GHz USB receiver, 1600 DPI, 12-month battery life.
+        </div>
+      </article>
+
+      <article class="product-card" data-stock="in">
+        <div class="card-top">
+          <h2>Mechanical Keyboard</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">In Stock</span>
+        <p class="price">$68.00</p>
+        <p>Compact 75% layout with tactile brown switches.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> Detachable USB-C cable, white backlight, aluminum frame.
+        </div>
+      </article>
+
+      <article class="product-card" data-discount="15" data-stock="out">
+        <div class="card-top">
+          <h2>Noise-Cancelling Headphones</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">Out of Stock</span>
+        <p class="price">$119.00</p>
+        <p>Over-ear Bluetooth headphones for travel and study.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> 30-hour playback, fast charging, foldable travel case.
+        </div>
+      </article>
+
+      <article class="product-card" data-stock="in">
+        <div class="card-top">
+          <h2>USB-C Multiport Hub</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">In Stock</span>
+        <p class="price">$35.00</p>
+        <p>7-in-1 adapter with HDMI, SD reader, and USB 3.0.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> Supports 4K@30Hz output and 100W power delivery passthrough.
+        </div>
+      </article>
+
+      <article class="product-card" data-discount="10" data-stock="in">
+        <div class="card-top">
+          <h2>Adjustable Laptop Stand</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">In Stock</span>
+        <p class="price">$29.50</p>
+        <p>Foldable aluminum stand for 13 to 16-inch laptops.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> 6 height angles, silicone anti-slip pads, open airflow design.
+        </div>
+      </article>
+
+      <article class="product-card" data-stock="out">
+        <div class="card-top">
+          <h2>1080p HD Webcam</h2>
+          <button type="button" class="fav-btn" aria-label="Favorite">&#9734; Fav</button>
+        </div>
+        <span class="stock-tag">Out of Stock</span>
+        <p class="price">$45.00</p>
+        <p>Clip-on webcam with built-in dual microphones.</p>
+        <div class="extra-details">
+          <strong>Details:</strong> Auto low-light correction, privacy shutter, plug-and-play USB.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q2 - Product Highlight | jQuery Assignment</p>
+  </footer>
+</body>
+</html>

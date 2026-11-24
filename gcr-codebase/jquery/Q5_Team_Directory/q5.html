@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q5 - Team Members Directory</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q5.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #222;
+    }
+    header {
+      background-color: #1e3a5f;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+    .actions {
+      margin-bottom: 18px;
+    }
+    .actions button {
+      padding: 8px 14px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 4px;
+      background-color: #1e3a5f;
+      color: #fff;
+      cursor: pointer;
+    }
+    #resetHighlightsBtn {
+      background-color: #718096;
+    }
+    .department {
+      background: #fff;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .dept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .dept-title {
+      margin: 0;
+      cursor: pointer;
+      color: #1e3a5f;
+    }
+    .toggle-team-btn {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #a0aec0;
+      background: #edf2f7;
+      border-radius: 4px;
+    }
+    .manager {
+      background-color: #e6fffa;
+      border: 1px solid #81e6d9;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .member-list {
+      list-style: none;
+      padding-left: 16px;
+      margin: 0;
+    }
+    .employee-row {
+      margin-bottom: 8px;
+    }
+    .employee {
+      display: inline-block;
+      padding: 7px 12px;
+      background-color: #f7fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      cursor: pointer;
+      min-width: 240px;
+    }
+    .contact-info {
+      display: none;
+      margin-left: 10px;
+      font-size: 0.86rem;
+      color: #2b6cb0;
+    }
+    .direct-report-highlight {
+      background-color: #fefcbf !important;
+      border-color: #d69e2e !important;
+    }
+    .sibling-highlight {
+      background-color: #fed7e2 !important;
+      border-color: #d53f8c !important;
+    }
+    .selected-random {
+      background-color: #bee3f8 !important;
+      border-color: #3182ce !important;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Company Team Directory</h1>
+    <p>Click a manager for direct reports, hover an employee for contact info, or click a department heading.</p>
+  </header>
+
+  <main>
+    <div class="actions">
+      <button type="button" id="randomEmpBtn">Select Random Employee (Highlight Siblings)</button>
+      <button type="button" id="resetHighlightsBtn">Reset Highlights</button>
+    </div>
+
+    <section class="department" aria-label="Engineering Department">
+      <div class="dept-header">
+        <h2 class="dept-title">Engineering Department</h2>
+        <button type="button" class="toggle-team-btn">Collapse / Expand Team</button>
+      </div>
+
+      <div class="team-body">
+        <div class="manager">Manager: Priya Nair (Engineering Lead)</div>
+        <ul class="member-list">
+          <li class="employee-row">
+            <span class="employee">Rohan Verma - Frontend Developer</span>
+            <span class="contact-info">rohan.verma@company.com | Ext. 201</span>
+          </li>
+          <li class="employee-row">
+            <span class="employee">Meera Iyer - Backend Developer</span>
+            <span class="contact-info">meera.iyer@company.com | Ext. 202</span>
+          </li>
+          <li class="employee-row">
+            <span class="employee">Karan Singh - QA Engineer</span>
+            <span class="contact-info">karan.singh@company.com | Ext. 203</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="department" aria-label="Design and Product Department">
+      <div class="dept-header">
+        <h2 class="dept-title">Design &amp; Product Department</h2>
+        <button type="button" class="toggle-team-btn">Collapse / Expand Team</button>
+      </div>
+
+      <div class="team-body">
+        <div class="manager">Manager: Ananya Rao (Design Manager)</div>
+        <ul class="member-list">
+          <li class="employee-row">
+            <span class="employee">Siddharth Joshi - UI/UX Designer</span>
+            <span class="contact-info">siddharth.j@company.com | Ext. 301</span>
+          </li>
+          <li class="employee-row">
+            <span class="employee">Neha Kulkarni - Product Researcher</span>
+            <span class="contact-info">neha.k@company.com | Ext. 302</span>
+          </li>
+          <li class="employee-row">
+            <span class="employee">Dev Patel - Graphic Designer</span>
+            <span class="contact-info">dev.patel@company.com | Ext. 303</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Q5 - Team Members Directory | jQuery Assignment</p>
+  </footer>
+</body>
+</html>
