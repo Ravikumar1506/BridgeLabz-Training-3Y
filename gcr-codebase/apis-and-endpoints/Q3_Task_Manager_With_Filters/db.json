@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Read JavaScript notes",
+      "priority": "Low",
+      "completed": false
+    },
+    {
+      "id": 2,
+      "title": "Finish API assignment",
+      "priority": "High",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "title": "Practice array methods",
+      "priority": "Medium",
+      "completed": true
+    },
+    {
+      "id": 4,
+      "title": "Revise OOPS concepts",
+      "priority": "High",
+      "completed": true
+    },
+    {
+      "id": 5,
+      "title": "Submit lab file",
+      "priority": "Low",
+      "completed": false
+    }
+  ]
+}

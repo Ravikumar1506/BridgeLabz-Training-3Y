@@ -1,0 +1,73 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Aarav"
+    },
+    {
+      "id": 2,
+      "name": "Priya"
+    },
+    {
+      "id": 3,
+      "name": "Rahul"
+    },
+    {
+      "id": 4,
+      "name": "Neha"
+    },
+    {
+      "id": 5,
+      "name": "Kabir"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "total": 1200
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "total": 850
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "total": 2100
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "total": 500
+    },
+    {
+      "id": 5,
+      "userId": 5,
+      "total": 1750
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Headphones"
+    },
+    {
+      "id": 2,
+      "name": "Watch"
+    },
+    {
+      "id": 3,
+      "name": "Speaker"
+    },
+    {
+      "id": 4,
+      "name": "Backpack"
+    },
+    {
+      "id": 5,
+      "name": "Keyboard"
+    }
+  ]
+}
